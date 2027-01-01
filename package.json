@@ -1,6 +1,6 @@
 {
   "name": "cytoscape-paymos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-runtime-dependency TypeScript Cytoscape.js 3.x extension for Paymos custodial crypto payment graph topology, monotonic 9-state reconciliation, accessible stylesheets, O(N) secret redactor, and Node.js HMAC-SHA256 & webhook server suite.",
   "type": "module",
   "license": "MIT",

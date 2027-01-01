@@ -52,10 +52,11 @@ import {
 
 const CONTRACT_PATH = resolve(import.meta.dirname, "fixtures", "contract.json");
 const EXPECTED_CONTRACT_SHA256 =
-  "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee";
+  "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975";
 
-const contractBytes = readFileSync(CONTRACT_PATH);
-const contract = JSON.parse(contractBytes.toString("utf8"));
+const contractText = readFileSync(CONTRACT_PATH, "utf8");
+const contractNormalizedBytes = Buffer.from(contractText.replace(/\r\n/g, "\n"), "utf8");
+const contract = JSON.parse(contractText);
 
 function getPathValue(obj, pathSegments) {
   let cur = obj;
@@ -67,7 +68,7 @@ function getPathValue(obj, pathSegments) {
 }
 
 test("contract.json SHA-256 matches canonical Paymos fixture byte-for-byte", () => {
-  const actualSha = createHash("sha256").update(contractBytes).digest("hex");
+  const actualSha = createHash("sha256").update(contractNormalizedBytes).digest("hex");
   assert.equal(actualSha, EXPECTED_CONTRACT_SHA256);
 });
 

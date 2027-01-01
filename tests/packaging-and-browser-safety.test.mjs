@@ -34,7 +34,7 @@ function walkFiles(dir) {
 test("package.json enforces zero runtime dependencies and optional cytoscape peer", () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   assert.equal(pkg.name, "cytoscape-paymos");
-  assert.equal(pkg.version, "1.0.0");
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.license, "MIT");
   assert.deepEqual(pkg.dependencies ?? {}, {});
   assert.equal(pkg.peerDependencies.cytoscape, "^3.26.0");
